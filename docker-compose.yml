@@ -1,0 +1,32 @@
+version: "3.9"
+services:
+  web01:
+    build:
+      context: ./
+      dockerfile: web/Dockerfile
+    volumes:
+      - ./app/src:/var/www/vhosts/www.laravel-api.com/public_html
+    ports:
+      - "80:80"
+
+  app01:
+    build:
+      context: ./
+      dockerfile: app/Dockerfile
+    volumes:
+      - ./app/src:/var/www/vhosts/www.laravel-api.com/public_html
+    restart: always
+    ports:
+      - "9000:9000"
+  
+  db01:
+    build:
+      context: ./
+      dockerfile: db/Dockerfile
+    restart: always
+    env_file: .env/db_env_file
+    volumes:
+      - ./db/data:/var/lib/mysql
+      - ./db/conf/my.cnf:/etc/my.cnf
+    ports:
+      - "3306:3306"
